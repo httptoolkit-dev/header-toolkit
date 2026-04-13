@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Header Toolkit",
+  "version": "1.0.0",
+  "description": "Shows page headers and lets you apply custom request headers.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "webRequest",
+    "cookies",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "Header Toolkit"
+  }
+}

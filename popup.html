@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Header Toolkit</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div class="brand">
+          <button
+            id="themeToggleButton"
+            class="themeToggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            title="Toggle theme"
+          >
+            <img
+              class="brandIcon"
+              src="header_toolkit_app_icon.svg"
+              alt="Header Toolkit logo"
+            />
+          </button>
+          <div>
+            <p class="eyebrow">Header Toolkit</p>
+            <h1>Request Headers</h1>
+          </div>
+          <button
+            id="themeIconButton"
+            class="themeIconButton"
+            type="button"
+            aria-label="Toggle dark mode"
+            title="Toggle theme"
+          >
+            <span class="themeIcons" aria-hidden="true">
+              <span id="lightModeIcon" class="themeIcon themeIconSun"></span>
+              <span id="darkModeIcon" class="themeIcon themeIconMoon"></span>
+            </span>
+          </button>
+        </div>
+        <p id="status" class="status"></p>
+      </header>
+
+      <nav class="tabs" aria-label="Header pages">
+        <button id="viewTabButton" class="tabButton isActive" type="button">Get Headers</button>
+        <button id="setTabButton" class="tabButton" type="button">Set Headers</button>
+      </nav>
+
+      <section id="viewPage" class="page isActive">
+        <section class="panel panelAccent">
+          <p class="panelLabel">Current Page</p>
+          <pre id="pageUrl" class="value valueStrong">-</pre>
+          <div class="actions">
+            <button id="reloadButton" class="secondary" type="button">Reload Page</button>
+            <button id="copyAllButton" type="button">Copy All Headers</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panelHeader">
+            <div>
+              <p class="panelLabel">Captured Headers</p>
+              <p id="headerMeta" class="meta">Waiting for a request.</p>
+            </div>
+          </div>
+          <pre id="headersValue" class="headersBlock">-</pre>
+        </section>
+      </section>
+
+      <section id="setPage" class="page">
+        <section class="panel">
+          <div class="panelHeader">
+            <div>
+              <p class="panelLabel">Custom Headers</p>
+              <p class="meta">One line per header: `Header-Name: value`</p>
+            </div>
+          </div>
+          <textarea
+            id="headersInput"
+            class="input"
+            placeholder="Authorization: Bearer token123&#10;Cookie: session=abc123&#10;Referer: https://example.com/page&#10;X-Test: 123"
+          ></textarea>
+          <p id="overrideStatus" class="status compact"></p>
+          <div class="actions">
+            <button id="saveButton" type="button">Apply Headers</button>
+            <button id="clearButton" class="secondary" type="button">Clear Headers</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
